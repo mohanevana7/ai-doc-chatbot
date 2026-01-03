@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>AI Document Chatbot</h2>
+
+<input id="doc" placeholder="Google Doc link"><br><br>
+<input id="q" placeholder="Ask a question">
+<button onclick="send()">Send</button>
+
+<div id="chat"></div>
+
+<script>
+async function send(){
+  const res = await fetch("/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      doc_url:doc.value,
+      question:q.value
+    })
+  })
+  const data = await res.json()
+  chat.innerHTML += `<p><b>You:</b>${q.value}</p><p><b>Bot:</b>${data.answer}</p>`
+}
+</script>
+</body>
+</html>
